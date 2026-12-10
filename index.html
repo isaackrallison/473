@@ -83,6 +83,8 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--rule);
 
 <script>
 const LABS = [
+  { ch: 0, chName: 'Course review', sec: 'Final', title: 'Final Review', repo: 'final-review', color: '--c', art: 'final',
+    blurb: 'The whole course on one page: a review card for each of the 27 readings with key ideas, must-know equations and exam traps, synthesis sections that tie the chapters together, a which-method-when table, four quick interactive refreshers and an 89-question practice exam with a random-20 mode.' },
   { ch: 1, chName: 'Introduction', sec: '§1.1–1.2', title: 'Supervised Learning Lab', repo: 'what-is-machine-learning', color: '--c', art: 'sup',
     blurb: 'Drag the two thresholds of the Iris decision tree, make Virginica poisonous and watch the best tree move, fit lines, polynomials and a small neural net, watch test error turn up as the degree climbs, and check the no free lunch theorem against all 256 Boolean worlds.' },
   { ch: 2, chName: 'Probability: univariate models', sec: '§2.1–2.3', title: 'Probability & Bayes\' Rule Lab', repo: 'probability-bayes-rule', color: '--c', art: 'bayes',
@@ -140,6 +142,7 @@ const LABS = [
 ];
 
 const ART = {
+  final: c => `${[0, 1, 2].map(i => `<rect x="${92 + i * 14}" y="${18 + i * 10}" width="112" height="80" rx="7" fill="var(--surface)" stroke="var(--muted)" stroke-width="1.4" opacity="${0.5 + i * 0.25}"/>`).join('')}<path d="M136,60h56M136,72h44M136,84h50" stroke="var(--muted)" stroke-width="3" stroke-linecap="round"/><circle cx="226" cy="40" r="20" fill="var(${c})"/><path d="M216,40l7,7l13,-14" fill="none" stroke="var(--surface)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`,
   sup: c => `<line x1="96" y1="112" x2="224" y2="112" stroke="var(--muted)"/><line x1="96" y1="112" x2="96" y2="14" stroke="var(--muted)"/><path d="M100,30 C130,96 170,106 220,24" fill="none" stroke="var(${c})" stroke-width="3"/><path d="M100,28 C112,110 122,40 134,96 S152,40 166,100 S190,30 204,92 S216,20 222,40" fill="none" stroke="var(--muted)" stroke-width="1.5" opacity=".55"/>${[[104,40],[118,74],[134,90],[150,98],[168,96],[186,82],[204,56],[218,34]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="4" fill="var(--a)"/>`).join('')}`,
   bayes: c => `${[0.2, 0.2, 0.2, 0.2, 0.2].map((p, i) => `<rect x="${102 + i * 25}" y="${112 - p * 150}" width="10" height="${p * 150}" rx="2" fill="var(--muted)" opacity=".45"/>`).join('')}${[0.04, 0.12, 0.2, 0.28, 0.36].map((p, i) => `<rect x="${113 + i * 25}" y="${112 - p * 270}" width="10" height="${p * 270}" rx="2" fill="var(${c})"/>`).join('')}<line x1="96" x2="228" y1="112" y2="112" stroke="var(--ink)" stroke-width="1.5"/>`,
   bern: c => { const P = [0.013, 0.072, 0.176, 0.252, 0.238, 0.154, 0.069, 0.021, 0.004]; let d = ''; for (let x = 70; x <= 250; x += 3) d += (x === 70 ? 'M' : 'L') + x + ',' + (112 - 96 / (1 + Math.exp(-(x - 160) / 14))).toFixed(1); return P.map((p, i) => `<rect x="${86 + i * 18}" y="${(112 - p * 340).toFixed(1)}" width="12" height="${(p * 340).toFixed(1)}" rx="2" fill="var(${c})" opacity=".55"/>`).join('') + `<path d="${d}" fill="none" stroke="var(--c)" stroke-width="2.6"/><line x1="160" x2="160" y1="12" y2="116" stroke="var(--e)" stroke-width="1.6" stroke-dasharray="5 4"/>`; },
@@ -170,14 +173,14 @@ const ART = {
 };
 
 const main = document.getElementById('labs');
-const chapters = new Set(LABS.map(l => l.ch));
+const READ = LABS.filter(l => l.ch), chapters = new Set(READ.map(l => l.ch));
 main.innerHTML = `<section class="chapter"><h2>All labs, in reading order</h2><div class="grid">${LABS.map(l => `
     <article class="card" style="--accent:var(${l.color})">
       <div class="thumb"><svg viewBox="0 0 320 128" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${ART[l.art](l.color)}</svg></div>
-      <div class="body"><span class="sec">${l.sec}</span><span class="chn">Ch. ${l.ch} · ${l.chName}</span><h3><a href="/${l.repo}/">${l.title}</a></h3><p>${l.blurb}</p></div>
+      <div class="body"><span class="sec">${l.sec}</span><span class="chn">${l.ch ? `Ch. ${l.ch} · ` : ''}${l.chName}</span><h3><a href="/${l.repo}/">${l.title}</a></h3><p>${l.blurb}</p></div>
       <div class="foot"><span class="go">Open lab →</span><a class="src" href="https://github.com/isaackrallison/${l.repo}">source</a></div>
     </article>`).join('')}</div></section>`;
-document.getElementById('meta').innerHTML = `<span><b>${LABS.length}</b> labs</span><span><b>${chapters.size}</b> chapters</span><span>newest: <b>${LABS[LABS.length - 1].sec} ${LABS[LABS.length - 1].title}</b></span>`;
+document.getElementById('meta').innerHTML = `<span><b>${READ.length}</b> labs + final review</span><span><b>${chapters.size}</b> chapters</span><span>newest: <b>${LABS[LABS.length - 1].sec} ${LABS[LABS.length - 1].title}</b></span>`;
 </script>
 </body>
 </html>
